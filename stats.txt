@@ -1,4 +1,4 @@
-Total downloads: 36
+Total downloads: 39
 Linux: 11
-Windows: 25
+Windows: 28
 Last update: Nov 28, 2026
