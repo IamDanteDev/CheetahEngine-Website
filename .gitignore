@@ -1,2 +1,7 @@
 Game/
+/game/
+/test/
+/tests/
+/.atl/
+/atl/
 __pycache__/

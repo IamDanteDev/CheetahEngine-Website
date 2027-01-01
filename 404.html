@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>404 | Cheetah Engine</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+@font-face{font-family:'PhantomMuff';src:url('fonts/PhantomMuff 1.5-Regular.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden;font-family:'PhantomMuff',Arial,sans-serif}
+[hidden]{display:none!important}
+.intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}
+.intro-gate{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;padding:20px;display:grid;place-items:center;cursor:pointer}
+.intro-gate img{max-width:min(440px,80vw);max-height:62vh;object-fit:contain;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.7))}
+.intro video{width:100%;height:100%;object-fit:contain;display:none;background:#000}
+.intro.playing .intro-gate{display:none}
+.intro.playing video{display:block}
+.intro-flash{position:fixed;inset:0;z-index:101;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease-out}
+.intro-flash.on{opacity:1;transition:none}
+.error-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px;color:#fff;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.error-screen.visible{opacity:1;visibility:visible}
+.error-heading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.error-heading h1{margin:0;font:clamp(32px,6vw,50px) 'PhantomMuff',Arial,sans-serif}
+.home-button{display:inline-block;padding:13px 22px;border:2px solid #c6ee5b;border-radius:4px;background:#c6ee5b;color:#171717;font:20px 'PhantomMuff',Arial,sans-serif;text-decoration:none}
+.home-button:hover{background:#000;color:#c6ee5b}
+.retry-art{position:relative;width:min(444px,90vw);max-height:68vh;line-height:0}
+.retry-image{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;pointer-events:none}
+.retry-button{position:absolute;left:42%;top:7%;width:36%;height:19%;padding:0;border:0;background:transparent;cursor:pointer}
+.retry-button:focus-visible{outline:2px solid #c6ee5b;outline-offset:2px}
+@media(max-width:520px){.error-screen{gap:24px;padding:16px}.error-heading{gap:10px}.home-button{padding:11px 18px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.intro-flash,.error-screen{transition:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-label="Intro">
+  <button class="intro-gate" id="introGate" type="button" aria-label="Touch here to view the intro">
+    <img src="assets/TouchHereToView!.png" alt="Touch here to view">
+  </button>
+  <video id="introVideo" src="assets/introSelect.mp4" playsinline preload="none"></video>
+</div>
+<div class="intro-flash" id="introFlash" aria-hidden="true"></div>
+<main class="error-screen" id="errorScreen" aria-hidden="true">
+  <div class="error-heading">
+    <h1>Error 404</h1>
+    <a class="home-button" href="./">Go to Home Page</a>
+  </div>
+  <div class="retry-art">
+    <img class="retry-image" src="assets/404-retry.png" alt="Skeleton holding a microphone with RETRY written above">
+    <button class="retry-button" id="retryButton" type="button" aria-label="Retry the intro"></button>
+  </div>
+</main>
+<audio id="siteMusic" src="assets/404-game-over.mp3" loop preload="auto"></audio>
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var gate = document.getElementById('introGate');
+  var video = document.getElementById('introVideo');
+  var flash = document.getElementById('introFlash');
+  var errorScreen = document.getElementById('errorScreen');
+  var retryButton = document.getElementById('retryButton');
+  var music = document.getElementById('siteMusic');
+  var started = false;
+  var finished = false;
+  var musicStarted = false;
+
+  function setMediaMetadata() {
+    if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Game Over'
+    });
+  }
+
+  function startMusic() {
+    if (musicStarted) return;
+    musicStarted = true;
+    setMediaMetadata();
+    music.volume = 0;
+    var playMusic = music.play();
+    if (playMusic && playMusic.catch) playMusic.catch(function () { musicStarted = false; });
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+    var step = 0;
+    var timer = setInterval(function () {
+      step += 1;
+      music.volume = 0.25 * (step / 20);
+      if (step >= 20) clearInterval(timer);
+    }, 25);
+  }
+
+  function flashOut() {
+    if (finished) return;
+    finished = true;
+    flash.classList.add('on');
+    intro.hidden = true;
+    intro.classList.remove('playing');
+    video.pause();
+    startMusic();
+    window.setTimeout(function () {
+      flash.classList.remove('on');
+      window.setTimeout(function () {
+        errorScreen.classList.add('visible');
+        errorScreen.setAttribute('aria-hidden', 'false');
+        started = false;
+      }, 470);
+    }, 140);
+  }
+
+  function preloadIntro() {
+    video.preload = 'auto';
+    video.load();
+    gate.removeEventListener('mouseenter', preloadIntro);
+    gate.removeEventListener('focus', preloadIntro);
+    gate.removeEventListener('touchstart', preloadIntro);
+  }
+
+  gate.addEventListener('mouseenter', preloadIntro);
+  gate.addEventListener('focus', preloadIntro);
+  gate.addEventListener('touchstart', preloadIntro);
+  function playIntro() {
+    if (started) return;
+    started = true;
+    finished = false;
+    errorScreen.classList.remove('visible');
+    errorScreen.setAttribute('aria-hidden', 'true');
+    music.pause();
+    music.currentTime = 0;
+    musicStarted = false;
+    video.currentTime = 0;
+    video.muted = false;
+    intro.hidden = false;
+    intro.classList.add('playing');
+    video.volume = 0.45;
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {
+      video.muted = true;
+      var retry = video.play();
+      if (retry && retry.catch) retry.catch(flashOut);
+    });
+  }
+
+  gate.addEventListener('click', playIntro);
+  retryButton.addEventListener('click', playIntro);
+  video.addEventListener('ended', flashOut);
+  video.addEventListener('error', flashOut);
+})();
+</script>
+</body>
+</html>

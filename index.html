@@ -27,29 +27,39 @@
 </script>
 <style>
 @font-face{font-family:'PhantomMuff';src:url('fonts/PhantomMuff 1.5-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'VCR';src:url('fonts/vcr.ttf') format('truetype');font-display:swap}
 :root{--bg:#191919;--surface:#222;--surface2:#292929;--text:#eee;--muted:#aaa;--accent:#c6ee5b;--border:#363636}
 *{box-sizing:border-box}
 img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 'PhantomMuff',Arial,sans-serif}
-.corner-bf{position:fixed;left:0;bottom:0;width:min(240px,28vw);height:auto;z-index:2;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
-.corner-bf.is-hidden{opacity:0;visibility:hidden}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 header{background:#202020;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
 nav{max-width:1120px;margin:auto;min-height:64px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;letter-spacing:.5px}
 .logo-icon{height:36px;width:auto;object-fit:contain}
 .navlinks{display:flex;gap:25px;align-items:center}.navlinks a{color:#ddd;font-size:14px}
+.navlinks a:hover{color:var(--accent)}
 main{max-width:1120px;margin:0 auto;padding:28px 22px 65px}
 .hero{text-align:center;padding:30px 0 22px}
 .hero-art{width:min(420px,100%);margin:0 auto 16px;position:relative}
 .hero-logo{width:100%;height:auto;display:block;filter:drop-shadow(3px 4px 0 #111);animation:logoBeat .6667s ease-in-out infinite}
 @keyframes logoBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.hero-logo,.avatar{animation:none}}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.feature{background:var(--surface);border:1px solid var(--border);padding:20px 16px;border-radius:4px;text-align:center}
-.feature strong{display:block;font-size:18px;color:var(--accent);margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){
+  .hero-logo,.avatar{animation:none}
+  .button,.os-links a,.pill,.release-assets a{transition:none}
+  .button:hover,.os-links a:hover,.pill:hover,.release-assets a:hover{transform:none}
+}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{position:relative;background:linear-gradient(145deg,#262626,#202020);border:1px solid var(--border);border-top:3px solid var(--feature-accent,var(--accent));padding:22px 18px;border-radius:4px}
+.feature:nth-child(2){--feature-accent:#83d7ff}
+.feature:nth-child(3){--feature-accent:#d1a5ff}
+.feature:nth-child(4){--feature-accent:#ffcf70}
+.feature strong{display:block;font-size:18px;color:var(--feature-accent,var(--accent));margin-bottom:9px}
 .feature p{margin:0;color:#ccc;font-size:15px}
+.features-intro{margin:-3px 0 16px;color:#bbb;font-size:16px}
+.button,.os-links a,.pill,.release-assets a{transition:transform .18s ease,border-color .18s ease}
+.button:hover,.os-links a:hover,.pill:hover,.release-assets a:hover{transform:translateY(-3px)}
 .hero p{max-width:700px;margin:0 auto;color:#ddd;font-size:19px}
 .quicklinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 .pill{display:inline-block;padding:8px 16px;border:1px solid #555;border-radius:4px;color:#eee;background:#262626;font-size:15px}
@@ -69,6 +79,30 @@ section{margin-top:38px}
 .dl-count{font-size:12px;font-weight:400;color:var(--muted);margin-left:5px}
 .star-count{font-size:11px;font-weight:400;color:var(--accent);margin-left:6px}
 .release-meta{font-size:13px;color:var(--muted);margin-top:12px}
+.download-help{margin:12px 0 0;color:#ccc;font-size:14px}
+.release-browser{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.release-browser label{display:block;margin:10px 0 6px;font-size:14px}
+.release-browser select{width:min(100%,520px);padding:10px;background:#171717;color:var(--text);border:1px solid #555;border-radius:3px;font:inherit;font-size:14px}
+.release-browser select:focus-visible,.release-browser a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.release-status{font-size:13px;color:var(--muted)}
+.release-details{margin-top:14px}
+.release-title{font-size:17px;color:var(--accent);margin-bottom:4px}
+.release-notes{margin:12px 0;background:#1b1b1b;border:1px solid var(--border);padding:10px 13px}
+.release-notes summary{cursor:pointer;color:var(--accent);font-size:14px}
+.release-notes-content{margin:10px 0 0;color:#ddd;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.release-notes-content img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:4px}
+.release-assets{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.release-assets a{padding:8px 12px;background:#303030;border:1px solid #484848;border-radius:3px;color:#eee;font-size:13px}
+.release-assets a:hover{border-color:var(--accent);text-decoration:none}
+.release-page{font-size:13px}
+.faq-list{display:grid;gap:10px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:14px 16px}
+.faq-item summary{color:var(--accent);cursor:pointer;font-size:16px}
+.faq-item p{margin:10px 0 0;color:#ccc;font-size:15px}
+.faq-item p a{color:var(--accent);text-decoration:underline}
+.contribute-panel{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:22px}
+.contribute-panel p{margin:0 0 16px;color:#ccc}
+.contribute-links{display:flex;gap:10px;flex-wrap:wrap}
 .api-string{background:#171717;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:12px 15px;margin-top:14px;font-size:13px;color:#ccc;white-space:pre-wrap;word-break:break-word}
 .api-string b{color:var(--accent);font-weight:400}
 .stats-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--muted)}
@@ -80,11 +114,12 @@ html.stats-mode #statsOutput{display:block;min-height:100vh;margin:0;padding:24p
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .community{text-align:center;padding:22px;background:#222;border:1px solid var(--border);border-radius:4px}
 .community p{margin:0 0 13px;color:#ccc}
+.community-caption,.footer-credit{font-family:'VCR',monospace}
 .donors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .donor{background:var(--surface);border:1px solid var(--border);padding:18px 10px;text-align:center;border-radius:4px}
 .avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#c6ee5b,#596f2b);display:grid;place-items:center;color:#171717;font-size:20px;font-weight:900;overflow:hidden;animation:logoBeat .6667s ease-in-out infinite}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-.donor strong{display:block;font-size:16px}.donor small{color:var(--muted);font-size:14px}
+.donor strong{display:block;font-size:16px}.donor small{color:var(--muted);font:14px 'VCR',monospace}
 .donor a{color:var(--text)}.donor a:hover{color:var(--accent)}
 footer{border-top:1px solid var(--border);background:#202020;color:#999;padding:25px 22px;text-align:center;font-size:12px}
 footer .footlinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
@@ -127,7 +162,6 @@ footer a{color:#ccc}
 })();
 </script>
 <div id="statsOutput" aria-live="polite">Loading...</div>
-<img class="corner-bf" src="assets/BFdj.gif" alt="" aria-hidden="true">
 <div class="intro" id="intro" aria-label="Intro">
   <button class="intro-gate" id="introGate" type="button" aria-label="Touch here to view the intro">
     <img src="assets/TouchHereToView!.png" alt="Touch here to view">
@@ -139,7 +173,7 @@ footer a{color:#ccc}
 <header>
 <nav>
 <a class="logo" href="#top"><img class="logo-icon" src="assets/icon.png" alt=""><span>CHEETAH ENGINE</span></a>
-<div class="navlinks"><a href="#downloads">Downloads</a></div>
+<div class="navlinks"><a href="#downloads">Downloads</a><a href="#faq">FAQ</a><a href="#contribute">Contribute</a></div>
 </nav>
 </header>
 <main id="top">
@@ -154,12 +188,13 @@ footer a{color:#ccc}
 </div>
 
 <section id="features">
-<h2>Features</h2>
+<h2>Made for mod creators</h2>
+<p class="features-intro">The tools and platform options to bring your Friday Night Funkin' ideas to life.</p>
 <div class="features">
-<div class="feature"><strong>Modding</strong><p>An engine built from the ground up for Friday Night Funkin' mods.</p></div>
-<div class="feature"><strong>Customization</strong><p>Shape the engine around your project.</p></div>
-<div class="feature"><strong>Charting</strong><p>Tools that help bring your ideas to life.</p></div>
-<div class="feature"><strong>Cross-platform</strong><p>Windows and Linux builds available.</p></div>
+<div class="feature"><strong>Built for FNF mods</strong><p>Focused on the Friday Night Funkin' modding community from the start.</p></div>
+<div class="feature"><strong>Make it your own</strong><p>Customize the engine to fit the needs of your project.</p></div>
+<div class="feature"><strong>Create your charts</strong><p>Charting tools help turn your ideas into playable songs.</p></div>
+<div class="feature"><strong>Choose your platform</strong><p>Download builds for Windows or Linux.</p></div>
 </div>
 </section>
 
@@ -167,14 +202,54 @@ footer a{color:#ccc}
 <h2>Downloads</h2>
 <div class="experimental">
 <!-- DOWNLOADS:START -->
-<div class="os-links"><a data-download="CheetahEngine-Windows.zip" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases/download/27-nov-2026/CheetahEngine-Windows.zip"><img class="os-icon" src="assets/Windows.svg" alt=""> Windows<span class="dl-count" data-asset="CheetahEngine-Windows.zip"></span></a><a data-download="CheetahEngine-Linux.zip" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases/download/27-nov-2026/CheetahEngine-Linux.zip"><img class="os-icon" src="assets/Linux.svg" alt=""> Linux<span class="dl-count" data-asset="CheetahEngine-Linux.zip"></span></a><a href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases" target="_blank" rel="noopener"><img class="os-icon" src="assets/github.svg" alt=""> View other versions</a><a href="https://gamebanana.com/wips/104076" target="_blank" rel="noopener"><img class="os-icon" src="assets/gamebanana.svg" alt=""> GameBanana</a></div>
+<noscript><div class="os-links"><a data-download="CheetahEngine-Windows.zip" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases/download/27-nov-2026/CheetahEngine-Windows.zip"><img class="os-icon" src="assets/Windows.svg" alt=""> Windows</a><a data-download="CheetahEngine-Linux.zip" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases/download/27-nov-2026/CheetahEngine-Linux.zip"><img class="os-icon" src="assets/Linux.svg" alt=""> Linux</a><a href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases" target="_blank" rel="noopener"><img class="os-icon" src="assets/github.svg" alt=""> View other versions</a><a href="https://gamebanana.com/wips/104076" target="_blank" rel="noopener"><img class="os-icon" src="assets/gamebanana.svg" alt=""> GameBanana</a></div></noscript>
 <!-- DOWNLOADS:END -->
-<div class="release-meta" id="releaseMeta"></div>
-<div class="api-string" id="apiString" aria-live="polite"><!-- STATS:START -->Total downloads: 39
+<div class="release-browser" aria-labelledby="releaseBrowserTitle">
+  <h3 id="releaseBrowserTitle">Browse releases</h3>
+  <label for="releaseSelect">Choose a version to see its downloads and changelog:</label>
+  <select id="releaseSelect" disabled aria-describedby="releaseStatus"><option>Loading versions...</option></select>
+  <p class="release-status" id="releaseStatus" role="status" aria-live="polite">Loading release history...</p>
+  <div class="release-details" id="releaseDetails" hidden></div>
+  <a class="release-page" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/releases" target="_blank" rel="noopener">View all releases on GitHub ↗</a>
+</div>
+<template><div class="api-string" id="apiString"><!-- STATS:START -->Total downloads: 39
 Linux: 11
 Windows: 28
-Last update: Nov 28, 2026<!-- STATS:END --></div>
-<a class="stats-link" href="stats/">Full stats page</a> <a class="stats-link" href="stats.txt">Plain text</a>
+Last update: Nov 28, 2026<!-- STATS:END --></div></template>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<div class="faq-list">
+  <details class="faq-item">
+    <summary>Which platforms are supported?</summary>
+    <p>Downloads are available for Windows and Linux. Choose a version above to see its files.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How can I customize the engine?</summary>
+    <p>Many engine options are configured in <code>Project.xml</code>. See the <a href="https://github.com/Cheetahbrawl291/FNFCheetahEngine#customization" target="_blank" rel="noopener">Customization section in the README</a>.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Where can I learn about Lua and HScript modding?</summary>
+    <p>The engine README links to the <a href="https://shadowmario.github.io/psychengine.lua" target="_blank" rel="noopener">Psych Engine scripting wiki</a>.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Where can I report a bug?</summary>
+    <p>Open an issue in the <a href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/issues" target="_blank" rel="noopener">engine issue tracker</a>.</p>
+  </details>
+</div>
+</section>
+
+<section id="contribute">
+<h2>Contribute</h2>
+<div class="contribute-panel">
+  <p>Want to help improve Cheetah Engine? Explore the source, check the build guide, or report a problem to help the project.</p>
+  <div class="contribute-links">
+    <a class="button" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine" target="_blank" rel="noopener">Explore the source ↗</a>
+    <a class="pill" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/blob/main/docs/BUILDING.md" target="_blank" rel="noopener">Build guide ↗</a>
+    <a class="pill" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/issues" target="_blank" rel="noopener">Report a bug ↗</a>
+  </div>
 </div>
 </section>
 
@@ -183,13 +258,13 @@ Last update: Nov 28, 2026<!-- STATS:END --></div>
 <h2 style="border:0;margin-bottom:7px">Join the community!</h2>
 <p>Stay up to date, share your creations and talk with other Cheetah Engine users.</p>
 <a class="button button--discord" href="https://discord.gg/ma6dKBHPRp" target="_blank" rel="noopener"><img class="btn-icon" src="assets/discord.svg" alt=""> Discord Server ↗</a>
-<p style="font-size:12px;margin:14px 0 0">Website repository · Engine source code</p>
+<p class="community-caption" style="font-size:12px;margin:14px 0 0">Website repository · Engine source code</p>
 <div class="quicklinks"><a class="pill" href="https://github.com/IamDanteDev/CheetahEngine-Website" target="_blank" rel="noopener">Website Repository</a><a class="pill" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine" target="_blank" rel="noopener">Engine Repository<span class="star-count" data-repo="Cheetahbrawl291/FNFCheetahEngine"></span></a><a class="pill" href="https://github.com/Cheetahbrawl291/FNFCheetahEngine/issues" target="_blank" rel="noopener">Report an issue</a></div>
 </div>
 </section>
 
 <section id="developers">
-<h2>Developers</h2>
+<h2>Credits</h2>
 <div class="donors">
   <div class="donor"><div class="avatar"><img src="assets/avatars/cheetah.png" alt=""></div><strong><a href="https://www.youtube.com/@CheetahTheGamer" target="_blank" rel="noopener">Cheetah</a></strong><small>Owner</small></div>
   <div class="donor"><div class="avatar"><img src="assets/avatars/iamdantedev.png" alt=""></div><strong><a href="https://www.youtube.com/@IamDanteDev" target="_blank" rel="noopener">IamDanteDav</a></strong><small>Coder</small></div>
@@ -203,7 +278,7 @@ Last update: Nov 28, 2026<!-- STATS:END --></div>
 </main>
 <footer>
 <div class="footlinks"><a href="#downloads">Downloads</a><a href="https://github.com/Cheetahbrawl291/FNFCheetahEngine" target="_blank" rel="noopener">GitHub</a><a href="https://gamebanana.com/wips/104076" target="_blank" rel="noopener">GameBanana</a><a href="https://discord.gg/ma6dKBHPRp" target="_blank" rel="noopener">Discord</a></div>
-<div>© <span id="year">2026</span> Cheetah Engine · Made for the Friday Night Funkin' modding community.</div>
+<div class="footer-credit">© <span id="year">2026</span> Cheetah Engine · Made for the Friday Night Funkin' modding community.</div>
 </footer>
 <script>
 (function () {
@@ -227,9 +302,13 @@ document.addEventListener('selectstart', function (e) {
   var downloadLinks = document.querySelectorAll('.os-links a[data-download]');
   var meta = document.getElementById('releaseMeta');
   var apiString = document.getElementById('apiString');
+  var releaseSelect = document.getElementById('releaseSelect');
+  var releaseStatus = document.getElementById('releaseStatus');
+  var releaseDetails = document.getElementById('releaseDetails');
   var root = document.documentElement;
-  if (!nodes.length || !window.fetch) return;
-  var cacheKey = 'cheetah-release-info-v5';
+  if (!window.fetch) return;
+  var cacheKey = 'cheetah-release-info-v7';
+  var releases = [];
   function sizeLabel(bytes) { return (bytes / 1048576).toFixed(0) + ' MB'; }
   function dateLabel(iso) {
     var date = new Date(iso);
@@ -242,6 +321,124 @@ document.addEventListener('selectstart', function (e) {
   }
   function assetCount(info, name) {
     return typeof info.counts[name] === 'number' ? info.counts[name] : 0;
+  }
+  function renderReleaseNotes(container, body) {
+    var imageTag = /<img\b[^>]*>/gi;
+    var lastIndex = 0;
+    var match;
+    while ((match = imageTag.exec(body))) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(body.slice(lastIndex, match.index)));
+      }
+      var source = match[0].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      var imageUrl = source && (source[1] || source[2]);
+      var safeUrl = null;
+      if (imageUrl) {
+        try {
+          var parsedUrl = new URL(imageUrl);
+          if (parsedUrl.origin === 'https://github.com' &&
+              parsedUrl.pathname.indexOf('/user-attachments/assets/') === 0 &&
+              parsedUrl.pathname.length > '/user-attachments/assets/'.length &&
+              !parsedUrl.search && !parsedUrl.hash) {
+            safeUrl = parsedUrl.href;
+          }
+        } catch (e) {}
+      }
+      if (safeUrl) {
+        var image = document.createElement('img');
+        var alt = match[0].match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+        image.src = safeUrl;
+        image.alt = alt ? (alt[1] || alt[2]) : '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        container.appendChild(image);
+      } else {
+        container.appendChild(document.createTextNode(match[0]));
+      }
+      lastIndex = imageTag.lastIndex;
+    }
+    if (lastIndex < body.length) {
+      container.appendChild(document.createTextNode(body.slice(lastIndex)));
+    }
+  }
+  function renderSelectedRelease(index) {
+    if (!releaseDetails || !releases[index]) return;
+    var release = releases[index];
+    releaseDetails.textContent = '';
+    releaseDetails.hidden = false;
+
+    var title = document.createElement('p');
+    title.className = 'release-title';
+    title.textContent = release.name || release.tag;
+    releaseDetails.appendChild(title);
+
+    var date = document.createElement('p');
+    date.className = 'release-status';
+    date.textContent = (release.tag ? release.tag + ' · ' : '') +
+      (dateLabel(release.date) || 'Publication date unavailable') +
+      (release.prerelease ? ' · Pre-release' : '');
+    releaseDetails.appendChild(date);
+
+    var assets = document.createElement('div');
+    assets.className = 'release-assets';
+    var platformOrder = ['Windows', 'Linux'];
+    platformOrder.forEach(function (platform) {
+      release.assets.forEach(function (asset) {
+        if (asset.name.toLowerCase().indexOf(platform.toLowerCase()) === -1) return;
+        var link = document.createElement('a');
+        link.href = asset.url;
+        link.textContent = 'Download ' + asset.name;
+        assets.appendChild(link);
+      });
+    });
+    if (assets.childNodes.length) {
+      releaseDetails.appendChild(assets);
+    } else {
+      var noAssets = document.createElement('p');
+      noAssets.className = 'release-status';
+      noAssets.textContent = 'No Windows or Linux ZIP downloads are available for this version.';
+      releaseDetails.appendChild(noAssets);
+    }
+
+    if (release.body) {
+      var notes = document.createElement('details');
+      notes.className = 'release-notes';
+      var summary = document.createElement('summary');
+      summary.textContent = 'Release notes';
+      var content = document.createElement('div');
+      content.className = 'release-notes-content';
+      renderReleaseNotes(content, release.body);
+      notes.appendChild(summary);
+      notes.appendChild(content);
+      releaseDetails.appendChild(notes);
+    }
+
+  }
+  function renderReleases(list) {
+    if (!releaseSelect || !releaseStatus || !releaseDetails) return;
+    releases = list || [];
+    releaseSelect.textContent = '';
+    if (!releases.length) {
+      releaseSelect.disabled = true;
+      releaseSelect.appendChild(document.createElement('option'));
+      releaseSelect.options[0].textContent = 'No releases found';
+      releaseStatus.textContent = 'No published versions were returned. You can still browse all releases on GitHub.';
+      releaseDetails.hidden = true;
+      return;
+    }
+    releases.forEach(function (release, index) {
+      var option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = (release.tag || release.name || 'Release') +
+        (release.prerelease ? ' · Pre-release' : '');
+      releaseSelect.appendChild(option);
+    });
+    releaseSelect.disabled = false;
+    releaseStatus.textContent = releases.length + ' recent versions available.';
+    var stableIndex = releases.findIndex(function (release) { return !release.prerelease; });
+    if (stableIndex < 0) stableIndex = 0;
+    releaseSelect.value = String(stableIndex);
+    renderSelectedRelease(stableIndex);
   }
   function statsValue(info, key) {
     var entries = Object.keys(info.counts).sort();
@@ -268,27 +465,58 @@ document.addEventListener('selectstart', function (e) {
       var value = info.counts[name];
       if (typeof value !== 'number') return;
       var size = info.sizes[name];
-      n.textContent = value.toLocaleString() + ' downloads' + (typeof size === 'number' ? ' · ' + sizeLabel(size) : '');
+      n.textContent = ' · ' + value.toLocaleString() + ' downloads' + (typeof size === 'number' ? ' · ' + sizeLabel(size) : '');
     });
     var updated = info.date ? dateLabel(info.date) : '';
     if (meta && updated) {
       meta.textContent = (info.tag ? info.tag + ' · ' : '') + 'Updated ' + updated;
     }
     if (apiString) apiString.textContent = statsValue(info, 'all');
+    renderReleases(info.releases);
     var statsEl = document.getElementById('statsOutput');
     if (statsEl && root.hasAttribute('data-stats')) {
       statsEl.textContent = statsValue(info, root.getAttribute('data-stats'));
     }
   }
+  if (releaseSelect) {
+    releaseSelect.addEventListener('change', function () {
+      renderSelectedRelease(Number(releaseSelect.value));
+    });
+  }
   try {
     var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-    if (cached && Date.now() - cached.time < 600000) { render(cached.info); return; }
+    if (cached && cached.info && Date.now() - cached.time < 600000) { render(cached.info); return; }
   } catch (e) {}
-  fetch('https://api.github.com/repos/Cheetahbrawl291/FNFCheetahEngine/releases/latest')
+  fetch('https://api.github.com/repos/Cheetahbrawl291/FNFCheetahEngine/releases?per_page=10')
     .then(function (r) { if (!r.ok) throw new Error('release api'); return r.json(); })
     .then(function (data) {
-      var info = { counts: {}, sizes: {}, urls: {}, date: data.published_at, tag: data.tag_name };
-      (data.assets || []).forEach(function (a) {
+      if (!Array.isArray(data)) throw new Error('invalid releases response');
+      var latest = data.find(function (release) { return release.prerelease !== true; }) || data[0];
+      if (!latest) throw new Error('no published releases');
+      var info = {
+        counts: {},
+        sizes: {},
+        urls: {},
+        date: latest.published_at,
+        tag: latest.tag_name,
+        releases: data.map(function (release) {
+          return {
+            tag: release.tag_name,
+            name: release.name,
+            date: release.published_at,
+            prerelease: release.prerelease === true,
+            body: release.body,
+            assets: (release.assets || []).map(function (asset) {
+              return {
+                name: asset.name,
+                size: asset.size,
+                url: releaseAssetUrl(asset.browser_download_url)
+              };
+            }).filter(function (asset) { return asset.url; })
+          };
+        })
+      };
+      (latest.assets || []).forEach(function (a) {
         info.counts[a.name] = a.download_count;
         info.sizes[a.name] = a.size;
         var url = releaseAssetUrl(a.browser_download_url);
@@ -298,6 +526,16 @@ document.addEventListener('selectstart', function (e) {
       try { localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), info: info })); } catch (e) {}
     })
     .catch(function () {
+      if (releaseSelect) {
+        releaseSelect.disabled = true;
+        releaseSelect.textContent = '';
+        var failedOption = document.createElement('option');
+        failedOption.textContent = 'Version history unavailable';
+        releaseSelect.appendChild(failedOption);
+      }
+      if (releaseStatus) {
+        releaseStatus.textContent = 'Could not load release history. Check your connection or browse all releases on GitHub.';
+      }
       var statsEl = document.getElementById('statsOutput');
       if (statsEl && root.hasAttribute('data-stats') && statsEl.textContent === 'Loading...') {
         statsEl.textContent = 'Unavailable';
@@ -419,85 +657,6 @@ document.addEventListener('selectstart', function (e) {
 
   video.addEventListener('ended', flashOut);
   video.addEventListener('error', flashOut);
-})();
-(function () {
-  var bf = document.querySelector('.corner-bf');
-  if (!bf) return;
-
-  var hidden = null;
-  var queued = false;
-
-  function intersects(r, t) {
-    return t.right > r.left && t.left < r.right && t.bottom > r.top && t.top < r.bottom;
-  }
-
-  function isVisible(el) {
-    for (var p = el; p && p !== document.documentElement; p = p.parentElement) {
-      var style = window.getComputedStyle(p);
-      if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) === 0)
-        return false;
-    }
-    return true;
-  }
-
-  function overlapsContent() {
-    var box = bf.getBoundingClientRect();
-    if (!box.width || !box.height) return false;
-
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        var parent = node.parentElement;
-        if (!parent || parent.closest('.corner-bf, .intro, .intro-flash') || !isVisible(parent))
-          return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var node;
-    while ((node = walker.nextNode())) {
-      var range = document.createRange();
-      range.selectNodeContents(node);
-      var rects = range.getClientRects();
-      for (var i = 0; i < rects.length; i++)
-        if (intersects(box, rects[i])) return true;
-    }
-
-    var controls = document.querySelectorAll('a,button,input,select,textarea');
-    for (var j = 0; j < controls.length; j++) {
-      var el = controls[j];
-      if (el.closest('.corner-bf, .intro') || !isVisible(el)) continue;
-      if (intersects(box, el.getBoundingClientRect())) return true;
-    }
-    return false;
-  }
-
-  function apply() {
-    queued = false;
-    var tooSmall = window.innerWidth < 520 || window.innerHeight < 420;
-    var next = tooSmall || overlapsContent();
-    if (next === hidden) return;
-    hidden = next;
-    bf.classList.toggle('is-hidden', next);
-  }
-
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    window.requestAnimationFrame(apply);
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('load', schedule);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
-  if ('MutationObserver' in window) {
-    new MutationObserver(schedule).observe(document.body, {
-      childList: true, subtree: true, characterData: true,
-      attributes: true, attributeFilter: ['class', 'style']
-    });
-  }
-  schedule();
 })();
 </script>
 </body>
